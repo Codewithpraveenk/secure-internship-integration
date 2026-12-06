@@ -1,0 +1,66 @@
+:root {
+  color-scheme: light;
+  --background: #f5f3ec;
+  --ink: #20332b;
+  --muted: #4f6056;
+  --line: #cbd1c5;
+  --accent: #bce675;
+  --paper: #fffefa;
+  font: 100%/1.5 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--ink); background: var(--background); }
+.wrap { width: min(100% - 3rem, 72rem); margin-inline: auto; }
+.top { border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: .7rem; padding-block: 1rem; font-weight: 750; }
+.brand span { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .5rem; background: var(--ink); color: var(--accent); }
+.skip { position: absolute; top: .5rem; left: .5rem; padding: .75rem; background: white; transform: translateY(-160%); }
+.skip:focus { transform: none; }
+.hero { display: grid; align-items: center; min-height: 18rem; margin-block: 1.75rem 1.25rem; border-radius: 1.4rem; padding: clamp(1.5rem, 5vw, 4rem); color: white; background: linear-gradient(108deg, #20332b 38%, #33503a 100%); }
+.hero h1 { margin: 0; font: 500 clamp(2.6rem, 7vw, 5.4rem)/.95 Georgia, serif; letter-spacing: -.055em; }
+.hero h1 span { color: var(--accent); }
+.hero p { margin: 1.1rem 0 0; color: #e4ede1; }
+.filters { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)) auto; align-items: end; gap: .9rem; padding: 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); }
+.field { display: grid; gap: .3rem; }
+label { font-weight: 700; font-size: .875rem; }
+input, select, button { min-height: 2.75rem; border: 1px solid #818e80; border-radius: .55rem; color: var(--ink); font: inherit; padding: .5rem .75rem; }
+input, select { width: 100%; background: white; }
+input::placeholder { color: var(--muted); }
+button { background: var(--ink); color: white; font-weight: 650; cursor: pointer; }
+button:hover { background: #385540; }
+:focus-visible { outline: 3px solid #286252; outline-offset: 3px; }
+.results-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1rem; margin-block: 1.65rem .75rem; }
+.results-heading h2 { margin: 0; font: 500 2rem Georgia, serif; }
+#status { margin: 0; color: var(--muted); font-size: .95rem; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
+.card, .notice { border: 1px solid var(--line); border-radius: 1rem; padding: 1.2rem; background: var(--paper); }
+.card { display: flex; flex-direction: column; height: 100%; overflow-wrap: anywhere; }
+.card-top, .meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .35rem .6rem; font-size: .82rem; }
+.badge { border-radius: 1rem; padding: .25rem .65rem; background: #e3efcf; font-weight: 700; }
+.mode, .company, .description, .meta { color: var(--muted); }
+.card h3 { margin: .9rem 0 .1rem; font-size: 1.25rem; line-height: 1.25; }
+.company { margin: 0; font-size: .9rem; font-weight: 650; }
+.description { margin: .75rem 0 1rem; font-size: .95rem; }
+.meta { margin: auto 0 0; border-top: 1px solid var(--line); padding-top: .7rem; }
+.notice h3 { margin-top: 0; }
+footer { margin-top: 2rem; padding-block: 1rem 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+@media (max-width: 61rem) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 38rem) {
+  .wrap { width: calc(100% - 2rem); }
+  .hero { min-height: 15rem; margin-top: 1rem; }
+  .filters, .cards { grid-template-columns: minmax(0, 1fr); }
+  #clear { justify-self: start; }
+}
+
+#application-confirmation:empty { display: none; }
+#application-confirmation { padding: .75rem 1rem; border-radius: .55rem; background: #e3efcf; }
+.card button { align-self: start; margin-top: .9rem; }
+dialog { width: min(calc(100% - 2rem), 31rem); max-height: calc(100% - 2rem); padding: 1.4rem; border: 1px solid var(--line); border-radius: 1rem; color: var(--ink); background: var(--paper); }
+dialog::backdrop { background: rgb(22 39 29 / 72%); }
+dialog h2 { margin: 0; font: 500 1.8rem Georgia, serif; }
+dialog .field { margin-block: .85rem; }
+dialog textarea { width: 100%; resize: vertical; padding: .5rem .75rem; border: 1px solid #818e80; border-radius: .55rem; color: inherit; font: inherit; }
+.dialog-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+#application-close { background: var(--paper); color: var(--ink); }
+button:disabled { opacity: .65; cursor: wait; }

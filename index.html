@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ec">
+  <title>Internship Board</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to internships</a>
+  <header class="top"><div class="wrap brand"><span aria-hidden="true">↗</span> Internship Board</div></header>
+  <main class="wrap" id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <h1 id="title">Find your next<br>internship<span>.</span></h1>
+        <p>Explore opportunities in engineering, design, data, and more.</p>
+      </div>
+    </section>
+    <p id="application-confirmation" role="status"></p>
+    <search class="filters" aria-label="Filter internships">
+      <div class="field"><label for="query">Search internships</label><input id="query" type="search" placeholder="Role, company, or skill"></div>
+      <div class="field"><label for="domain">Domain</label><select id="domain"><option value="">All domains</option></select></div>
+      <div class="field"><label for="mode">Work mode</label><select id="mode"><option value="">All work modes</option></select></div>
+      <button id="clear" type="button">Clear filters</button>
+    </search>
+    <section aria-labelledby="results-title">
+      <div class="results-heading"><h2 id="results-title">Open roles</h2><p id="status" role="status">Loading internships…</p></div>
+      <div id="notice" class="notice" hidden>
+        <h3 id="notice-title"></h3><p id="notice-copy"></p><button id="retry" type="button" hidden>Try again</button>
+      </div>
+      <ul id="results" class="cards"></ul>
+      <noscript><p>Enable JavaScript to load and filter internships.</p></noscript>
+    </section>
+
+      <dialog id="application-dialog" aria-labelledby="application-title" aria-describedby="application-role">
+        <form id="application-form">
+          <h2 id="application-title">Apply for this internship</h2>
+          <p id="application-role"></p>
+          <p>Use fictional details for this demo.</p>
+          <div class="field">
+            <label for="applicant-name">Full name</label>
+            <input id="applicant-name" name="name" autocomplete="name" minlength="2" maxlength="100" required autofocus>
+          </div>
+          <div class="field">
+            <label for="applicant-email">Email address</label>
+            <input id="applicant-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+          </div>
+          <div class="field">
+            <label for="applicant-statement">Why are you interested?</label>
+            <textarea id="applicant-statement" name="statement" rows="4" minlength="20" maxlength="1000" aria-describedby="statement-hint" required></textarea>
+            <small id="statement-hint">20–1,000 characters.</small>
+          </div>
+          <div class="field"><label for="portfolio-url">Portfolio URL (optional)</label><input id="portfolio-url" name="portfolioUrl" type="url" maxlength="2048" placeholder="https://example.com"></div>
+          <p id="application-status" role="status"></p>
+          <div class="dialog-actions">
+            <button id="application-submit" type="submit">Submit application</button>
+            <button id="application-close" type="button">Cancel</button>
+          </div>
+        </form>
+      </dialog>
+  </main>
+  <footer class="wrap">Demo listings use fictional employers and roles.</footer>
+  <template id="card-template">
+    <li><article class="card">
+      <div class="card-top"><span class="badge" data-field="domain"></span><span class="mode" data-field="mode"></span></div>
+      <h3 data-field="title"></h3><p class="company" data-field="employer"></p>
+      <p class="description" data-field="description"></p>
+      <p class="meta"><span data-field="location"></span><span data-field="duration"></span></p>
+      <button type="button" data-apply>Apply</button>
+    </article></li>
+  </template>
+</body>
+</html>
